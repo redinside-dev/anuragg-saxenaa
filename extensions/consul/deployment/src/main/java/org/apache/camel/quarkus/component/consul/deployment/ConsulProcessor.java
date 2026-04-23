@@ -19,6 +19,8 @@ package org.apache.camel.quarkus.component.consul.deployment;
 import io.quarkus.deployment.annotations.BuildStep;
 import io.quarkus.deployment.builditem.ExtensionSslNativeSupportBuildItem;
 import io.quarkus.deployment.builditem.FeatureBuildItem;
+import io.quarkus.deployment.builditem.nativeimage.RuntimeInitializedClassBuildItem;
+import org.kiwiproject.consul.UnixDomainSocketFactory;
 
 class ConsulProcessor {
     private static final String FEATURE = "camel-consul";
@@ -33,4 +35,8 @@ class ConsulProcessor {
         return new ExtensionSslNativeSupportBuildItem(FEATURE);
     }
 
+    @BuildStep
+    RuntimeInitializedClassBuildItem runtimeInitializedClasses() {
+        return new RuntimeInitializedClassBuildItem(UnixDomainSocketFactory.class.getName());
+    }
 }
