@@ -42,6 +42,7 @@ public class SpringRabbitmqTestResource implements QuarkusTestResourceLifecycleM
             DockerImageName imageName = DockerImageName.parse(RABBITMQ_IMAGE).asCompatibleSubstituteFor("rabbitmq");
             container = new RabbitMQContainer(imageName)
                     .withExposedPorts(RABBITMQ_PORT)
+                    .withEnv("RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS", "-rabbit direct_reply_to true")
                     .waitingFor(Wait.forLogMessage(".*Server startup complete.*", 1));
             container.start();
 
