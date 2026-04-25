@@ -48,6 +48,13 @@
             <groupId>org.apache.camel</groupId>
             <artifactId>camel-json-validator</artifactId>
         </dependency>
+        <!-- Force json-schema-validator 1.5.9 to avoid conflict with quarkus-flow's transitive 2.x dependency -->
+        <!-- See: https://github.com/apache/camel-quarkus/issues/8460 -->
+        <dependency>
+            <groupId>com.networknt</groupId>
+            <artifactId>json-schema-validator</artifactId>
+            <version>1.5.9</version>
+        </dependency>
         <dependency>
             <groupId>org.graalvm.sdk</groupId>
             <artifactId>nativeimage</artifactId>
