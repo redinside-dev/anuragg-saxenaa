@@ -120,6 +120,19 @@
 
     <profiles>
         <profile>
+            <id>quarkus-universe</id>
+            <activation>
+                <property>
+                    <name>quarkus-universe</name>
+                </property>
+            </activation>
+            <properties>
+                <!-- Use quarkus-universe-bom which includes quarkus-flow and transitive json-schema-validator 2.x -->
+                <quarkus.platform.group-id>io.quarkus</quarkus.platform.group-id>
+                <quarkus.platform.artifact-id>quarkus-universe-bom</quarkus.platform.artifact-id>
+            </properties>
+        </profile>
+        <profile>
             <id>full</id>
             <activation>
                 <property>
